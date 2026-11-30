@@ -119,7 +119,7 @@ def sectors() -> pd.DataFrame:
 
 
 def allocations(n_days: int = 250, n_alloc: int = 12) -> pd.DataFrame:
-    """Long format (data-challenge style): one row = (date, alloc) with the daily return, turnover and liquidity.
+    """Long format (per-strategy report): one row = (date, alloc) with the daily return, turnover and liquidity.
 
     Columns: date, alloc, ret, turnover, volume_w.
     """

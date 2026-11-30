@@ -146,7 +146,7 @@ print(n_dup, len(missing), spike.sum().to_dict(), clean.isna().sum().sum(), rets
 rets.dropna().abs().max()""",
        "For spikes: testing the **reversion** (jump then return) avoids deleting real market moves (lasting gaps)."),
 
-    ex(4, "Case 5 — \"Follow or bet against?\" (mini data challenge)",
+    ex(4, "Case 5 — \"Follow or bet against?\" (mini prediction task)",
        r"""On `alloc` (12 allocations × 250 days, daily `ret`):
 1. Matrix `R` (dates × allocations).
 2. For each (date, allocation): features = **mean and volatility of the 20 past returns** (up to and including the date), target `y` = sign of the **next day's** return (±1).

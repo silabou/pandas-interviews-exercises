@@ -5,7 +5,7 @@ FILE = "10_finance_quant"
 TITLE = "10 · Pandas applied to quantitative finance"
 INTRO = r"""
 The typical manipulations of a quant: returns, volatility, Sharpe, drawdown, correlations, weighted portfolios, cross-sectional signals,
-sector neutralization, backtests without look-ahead, turnover, lagged features and a binary target (as in a quant **data challenge**).
+sector neutralization, backtests without look-ahead, turnover, lagged features and a binary target (typical of a supervised-learning setup on financial data).
 
 Variables defined in the first cell (each exercise says which one to use):
 
@@ -182,7 +182,7 @@ print(f"mean IC {ic.mean():.4f} | ICIR {ic.mean() / ic.std():.3f} | n={len(ic)}"
 ic.head(3)""",
        "`DataFrame.corrwith(other, axis=1)`: **per-row** correlation, the trick for a vectorized cross-sectional IC."),
 
-    ex(3, "Performance per allocation (data-challenge style)",
+    ex(3, "Performance per allocation (per-strategy report)",
        r"""**Data: `alloc`** (long format: one row per (date, allocation), columns `date, alloc, ret, turnover, volume_w`).
 Build a table with **one allocation per row**: annualized return, annualized vol, Sharpe, max drawdown, hit ratio, mean turnover,
 and rank the allocations by Sharpe. The max drawdown is computed on the compounded cumulative curve.""",
@@ -201,7 +201,7 @@ tab = pd.DataFrame({
 tab["sharpe"] = tab["ann_ret"] / tab["ann_vol"]
 tab.sort_values("sharpe", ascending=False).round(3)"""),
 
-    ex(3, "Features / target data-challenge style: 20 past days → next day's sign",
+    ex(3, "Features / target construction: 20 past days → next day's sign",
        r"""**Data: `R`** (allocation returns, dates × allocations).
 For each (date, allocation), build the 20 past returns `ret_0 ... ret_19` (`ret_0` = the day's return, `ret_19` = 19 days ago)
 and the target `y = (next day's return > 0)`. Long format, one row = (date, alloc), no NaN. Give the shape of the table and the proportion of `y = 1`.
