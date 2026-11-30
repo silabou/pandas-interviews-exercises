@@ -3,6 +3,7 @@
 Usage (from the _src folder):
     python build.py verify [theme ...]   # run all solutions, report errors/warnings
     python build.py build  [theme ...]   # write the .ipynb files (without outputs)
+    python build.py reset  [theme ...]   # reset ONLY the exercises notebooks (solutions untouched)
 """
 import importlib
 import sys
@@ -114,6 +115,13 @@ def build(names):
         print("written", m.FILE)
 
 
+def reset(names):
+    for name in names:
+        m = load(name)
+        nbf.write(make(m, False), ROOT / f"{m.FILE}_exercises.ipynb")
+        print("reset", m.FILE)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     names = sys.argv[2:] or THEMES
@@ -122,3 +130,5 @@ if __name__ == "__main__":
         sys.exit(1 if verify(names) else 0)
     elif cmd == "build":
         build(names)
+    elif cmd == "reset":
+        reset(names)

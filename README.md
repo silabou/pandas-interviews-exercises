@@ -44,6 +44,14 @@ jupyter lab
 ```
 Run the notebooks from this folder (they `import datasets`).
 
+## Start over
+To wipe your answers and get fresh exercise notebooks (solutions are left untouched), from the repo root:
+```bash
+python _src/build.py reset          # all themes
+python _src/build.py reset 05 06    # only some themes
+```
+Close the notebooks in Jupyter first, otherwise it may overwrite them when saving. With git you can also do `git checkout -- "*_exercises.ipynb"`.
+
 ## Regenerating the notebooks
 The sources live in `_src/themes/` (one file per theme). From the `_src` folder:
 `python build.py verify` runs all solutions; `python build.py build` regenerates the `.ipynb` files (without outputs; re-execute the solutions notebooks to store outputs).
